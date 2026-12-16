@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Popstack: PBP final practice</title>
+  <meta name="description" content="Multiple choice practice for the PBP final, topics 8 to 11. Right answers pop off the stack, wrong ones come back.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="#practice">
+      <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><rect x="5" y="2" width="10" height="3" rx="1.5"/><rect x="3" y="7" width="14" height="3" rx="1.5"/><rect x="1" y="12" width="18" height="6" rx="2"/></svg>
+      Popstack
+    </a>
+    <nav aria-label="Modes">
+      <a href="#practice">Practice</a>
+      <a href="#sprint">Sprint</a>
+      <a href="#exam">Mock exam</a>
+    </nav>
+    <button class="sound" type="button" data-do="sound"></button>
+  </header>
+
+  <main>
+    <section id="stage"></section>
+    <aside id="side"></aside>
+  </main>
+
+  <footer>For the PBP final, odd semester 2026/2027. Based on the course slides, not official course material. Progress stays in this browser.</footer>
+  <p id="announce" class="hidden-text" aria-live="polite"></p>
+
+  <noscript>This page needs JavaScript to show the questions.</noscript>
+  <script src="data/bank.js"></script>
+  <script src="data/questions-08.js"></script>
+  <script src="data/questions-09.js"></script>
+  <script src="data/questions-10.js"></script>
+  <script src="data/questions-11.js"></script>
+  <script src="data/pairs.js"></script>
+  <script src="study.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
