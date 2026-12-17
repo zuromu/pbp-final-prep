@@ -234,3 +234,45 @@ q("s77", "The form is filled in correctly and the user taps Submit. What happens
 q("s79", "In the example form, which widget sits directly inside the `Form` and holds the fields and the button?",
   ["`Column`", "`Padding`", "`ElevatedButton`", "`TextFormField`"],
   ["Right. `Form` takes one child, so a `Column` holds the rest.", "That goes around the button.", "That is inside the `Padding`.", "That is one of the column's children."]);
+
+// Same ideas as the December 2024 exam, with new examples
+q("s40*", "This grid scrolls horizontally. Where does `C` appear?",
+  ["To the right of `A`, at the start of a new column", "Below `A`, at the start of a new row", "To the right of `B`, in the same row", "Below `B`, as the third item of one column"],
+  ["Right. With horizontal scrolling, `crossAxisCount` counts rows. `A` and `B` fill the first column, then `C` starts the next.", "This is the normal vertical grid, where `A` and `B` are next to each other.", "`B` is in the second row. `C` goes back to the first row.", "There are only 2 rows, so a third item cannot go below `B`."],
+  "GridView.count(\n  scrollDirection: Axis.horizontal,\n  crossAxisCount: 2,\n  children: [Text('A'), Text('B'), Text('C')],\n)");
+q("s40*", "This grid uses the default scroll direction. How are the four items placed?",
+  ["`A B` on the first row, `C D` on the second", "`A C` on the first row, `B D` on the second", "`A B C D` next to each other on one row", "`A`, `B`, `C` and `D` below each other"],
+  ["Right. By default a grid scrolls vertically and `crossAxisCount` counts columns.", "That is what you get with `scrollDirection: Axis.horizontal`.", "That needs `crossAxisCount: 4`.", "That needs `crossAxisCount: 1`."],
+  "GridView.count(\n  crossAxisCount: 2,\n  children: [Text('A'), Text('B'), Text('C'), Text('D')],\n)");
+q("s44*", "Which statements about layout in Flutter are true?\n1. A widget chooses its own position on the screen.\n2. A child gives constraints to its parent.\n3. A widget chooses its own size, within the constraints it got.",
+  ["Only 3", "Only 1", "1 and 3", "2 and 3"],
+  ["Right. The parent sets the position, and constraints go down from parent to child.", "The parent decides the position.", "Statement 1 is false. The parent sets the position.", "Statement 2 is the wrong way around. Constraints go down."]);
+q("s11*", "A parent is 200 wide with padding 10 on all sides. Its first child is 180 wide and 40 high and sits at x: 10, y: 10. The second child is placed directly under it. What is the position of the second child?",
+  ["x: 10, y: 50", "x: 10, y: 40", "x: 190, y: 10", "x: 0, y: 50"],
+  ["Right. The first child starts at y 10 and is 40 high, so it ends at 50.", "This forgets the 10 pixels of padding at the top.", "This is the spot to the right of the first child, not under it.", "The padding on the left also counts, so x stays 10."]);
+q("s11*", "A parent is 320 wide with padding 10. Two children of equal width sit side by side and fill the space. How wide is each child, and at which x does the second one start?",
+  ["150 wide, starting at x: 160", "160 wide, starting at x: 160", "150 wide, starting at x: 150", "155 wide, starting at x: 165"],
+  ["Right. 320 minus 20 leaves 300, so 150 each. The second starts at 10 + 150.", "This forgets the padding. Only 300 pixels are left for the children.", "The width is right, but the first child starts at 10 and not at 0.", "The padding is on both sides, so subtract 20 and not 10."]);
+q("s20*", "Which statements about `Container` are true?\n1. It is a widget.\n2. You can give it padding and margin.\n3. It only works inside a `MaterialApp`.",
+  ["1 and 2", "1 and 3", "2 and 3", "1, 2 and 3"],
+  ["Right. `Container` is a basic widget that also works without Material.", "Statement 3 is false. It also works in a non-material app.", "Statement 3 is false, and `Container` is a widget.", "Statement 3 is false. It also works in a non-material app."]);
+q("s48*", "You build an app without Material widgets. Which of these do you NOT get by default?\n1. An app bar\n2. A title\n3. A background color",
+  ["1, 2 and 3", "Only 1", "1 and 2", "2 and 3"],
+  ["Right. Without Material you have to build all three yourself.", "The title and the background color are missing too.", "The background color is missing too.", "The app bar is a Material widget, so it is missing too."]);
+q("s53*", "Which statements fit an adaptive app better than a responsive one?\n1. It accepts mouse, keyboard and touch input.\n2. Elements move to fit different screen sizes.\n3. Features work well on every platform.",
+  ["1 and 3", "1 and 2", "2 and 3", "Only 2"],
+  ["Right. Input and platform behavior are about adapting. Statement 2 is responsive.", "Statement 2 is about screen size, so it is responsive.", "Statement 2 is about screen size, so it is responsive.", "Statement 2 is exactly what responsive means."]);
+q("s59*", "What can you do with Flutter's `AnimationController`?\n1. Play an animation forward or in reverse\n2. Stop a running animation\n3. Set the animation to a specific value",
+  ["1, 2 and 3", "Only 1", "1 and 2", "1 and 3"],
+  ["Right. It has `forward()`, `reverse()`, `stop()` and a `value`. You can also set its lower and upper bound.", "It can also stop, and jump to a value.", "You can also set its `value` directly.", "It also has a `stop()` method."]);
+q("s83*", "You want something to happen when the user taps an image twice quickly. Which widget has `onDoubleTap`?",
+  ["`GestureDetector`", "`ElevatedButton`", "`Padding`", "`ListView`"],
+  ["Right. Wrap the image in it. It also has `onTap` and `onLongPress`.", "This has `onPressed` and `onLongPress`, but no double tap.", "This only adds space around its child.", "This scrolls its children. It has no tap handlers."]);
+q("s76*", "Which statements about this field are true?\n1. An empty field gives the message `Title is required`.\n2. A filled field gives `null`, so it is valid.\n3. `null` from the validator means there was an error.",
+  ["1 and 2", "1 and 3", "2 and 3", "1, 2 and 3"],
+  ["Right. A validator returns a text when something is wrong and `null` when all is fine.", "Statement 3 is false. `null` means the input is valid.", "Statement 3 is false, and statement 1 is true.", "Statement 3 is false. `null` means the input is valid."],
+  "TextFormField(\n  validator: (value) {\n    if (value == null || value.isEmpty) {\n      return 'Title is required';\n    }\n    return null;\n  },\n)");
+q("s74*", "What is `_formKey` good for?\n1. It identifies this form uniquely.\n2. It lets you validate the form from the submit button.\n3. It only lets users type numbers.",
+  ["1 and 2", "1 and 3", "2 and 3", "1, 2 and 3"],
+  ["Right. With the key you reach `_formKey.currentState!.validate()`.", "Statement 3 is false. A key does not change what users can type.", "Statement 3 is false. A key does not change what users can type.", "Statement 3 is false. A key does not change what users can type."],
+  "final _formKey = GlobalKey<FormState>();");

@@ -8,4 +8,4 @@ Multiple choice practice for the PBP final (topics 8 to 11). Plain HTML, CSS and
 
 Questions are in `data/`. Check them with `node tools/check.mjs` and test the study rules with `node tools/test.mjs`.
 
-Written from the course slides and tutorials. Not official course material.
+Written from the course slides and tutorials, plus new questions on ideas from the December 2024 exam. Not official course material.

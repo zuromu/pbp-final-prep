@@ -99,7 +99,7 @@ main:has(.no-stack) aside { padding-top: 16px; }
 @keyframes card-tuck { to { transform: translateY(-24px) scale(0.94); opacity: 0; } }
 
 .card-top { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 16px; color: var(--text-3); font-size: 14px; }
-.stem { font-size: 22px; line-height: 1.35; }
+.stem { font-size: 22px; line-height: 1.35; white-space: pre-line; }
 pre { margin-top: 16px; padding: 16px; overflow-x: auto; border-radius: 8px; background: var(--raised); font: 400 14px/1.6 var(--mono); }
 
 /* Answers */

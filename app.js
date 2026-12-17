@@ -58,8 +58,9 @@ const color = (topicNumber) => `--color: var(--topic-${topicNumber})`;
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
 function where(item) {
-  const page = item.ref.slice(1);
-  return item.ref[0] === "s" ? `Topic ${item.topic}, slide ${page}` : `Tutorial ${item.topic - 1}, page ${page}`;
+  const page = parseInt(item.ref.slice(1));
+  const source = item.ref[0] === "s" ? `Topic ${item.topic}, slide ${page}` : `Tutorial ${item.topic - 1}, page ${page}`;
+  return item.ref.endsWith("*") ? `${source}. The 2024 exam had one like this` : source;
 }
 
 // The reason without "Right." in front, for lists where the answer is already shown.

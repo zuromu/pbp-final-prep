@@ -15,7 +15,7 @@ const stems = new Set();
 let correctIsLongest = 0;
 
 function checkRef(item) {
-  const page = Number(item.ref.slice(1));
+  const page = Number(item.ref.slice(1).replace(/\*$/, ""));
   const limit = LIMITS[item.topic]?.[item.ref[0]];
   if (!limit || !(page >= 1 && page <= limit)) problems.push(`${item.id}: bad ref ${item.ref}`);
 }

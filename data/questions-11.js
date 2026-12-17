@@ -301,3 +301,69 @@ q("s101", "What is the output of `toJson()` for `User('Ana', 'a@ui.ac.id')`?",
   ["A map with the keys `name` and `email`", "A new `User` object with the same values", "A list with two strings and no keys", "A `Response` object with status 200"],
   ["Right. `jsonEncode()` can then turn the map into text.", "Building an object is the job of `fromJson`.", "The keys are included.", "No request is sent."],
   "Map<String, dynamic> toJson() => {\n  'name': name,\n  'email': email,\n};");
+
+// Same ideas as the December 2024 exam, with new examples
+q("s90*", "There is no `await` before `loadName()`. What does this print?",
+  ["`Hello Instance of 'Future<String>'`", "`Hello Sari`, after waiting for two seconds", "`Hello Sari`, right away without any waiting", "`Hello null`, because the name is not there yet"],
+  ["Right. Without `await` you get the future itself, not the value inside it. Some tools print `_Future<String>`.", "That is what happens with `await loadName()`.", "The value only exists after two seconds.", "The variable holds a future, so it is not null."],
+  "Future<String> loadName() {\n  return Future.delayed(Duration(seconds: 2), () => 'Sari');\n}\n\nvoid main() async {\n  var name = loadName();\n  print('Hello $name');\n}");
+q("s91*", "In what order are the lines printed?",
+  ["start, end, 1, 2", "start, 1, 2, end", "1, 2, start, end", "start, 1, end, 2"],
+  ["Right. The delayed prints are only planned. The program continues right away.", "Nothing waits for the timers, because there is no `await`.", "The timers need at least one second, so `start` comes first.", "`end` does not wait for the first timer either."],
+  "void main() {\n  print('start');\n  for (var i = 1; i <= 2; i++) {\n    Future.delayed(Duration(seconds: i), () => print(i));\n  }\n  print('end');\n}");
+q("s90*", "Which words fill the two gaps?",
+  ["`async` and `await`", "`await` and `async`", "`Future` and `async`", "`async` and `Future`"],
+  ["Right. `async` marks the function, `await` waits for the result inside it.", "This is the wrong way around.", "`Future` is a return type and cannot stand there.", "`Future` is a type. Waiting for it is done with `await`."],
+  "ElevatedButton(\n  onPressed: () __1__ {\n    final text = __2__ loadText();\n    print(text);\n  },\n  child: Text('Load'),\n)");
+q("s65*", "Which statement about `FutureBuilder` is correct?",
+  ["Its builder can show something different for each status", "It freezes the interface until the future has finished", "It only shows a widget when the future is successful", "It sends the same request again after every single tap"],
+  ["Right. You can show a loading circle, an error or the data.", "The rest of the app keeps working while it waits.", "It also builds while waiting and when there is an error.", "It listens to the future you give it. It knows nothing about taps."]);
+q("t12*", "In this builder, when does the user see the loading circle?",
+  ["While the future is still running", "When the future ends with an error", "When the list of projects is empty", "Each time the user scrolls the list"],
+  ["Right. `waiting` means there is no result yet.", "That is checked with `snapshot.hasError`.", "The future is finished then, only with zero projects.", "Scrolling does not change the state of the future."],
+  "builder: (context, snapshot) {\n  if (snapshot.connectionState == ConnectionState.waiting) {\n    return const Center(child: CircularProgressIndicator());\n  }\n  ...\n}");
+q("s104*", "Which number belongs in place of `???` so that the normal successful answer is accepted?",
+  ["200", "301", "404", "502"],
+  ["Right. 200 OK means the GET request worked.", "301 means the address has moved permanently.", "404 means the resource was not found.", "502 means a server in between got a bad answer."],
+  "final response = await http.get(url);\nif (response.statusCode == ???) {\n  return Book.fromJson(jsonDecode(response.body));\n} else {\n  throw Exception('Could not load the book');\n}");
+q("s44*", "You close `EditPage` and want to send the text `Saved` back to the page before it. Which call?",
+  ["`Navigator.pop(context, 'Saved')`", "`Navigator.push(context, 'Saved')`", "`Navigator.pop(context)`", "`Navigator.pushNamed(context, 'Saved')`"],
+  ["Right. The second argument of `pop` is the result for the previous page.", "`push` opens a page and needs a route, not a text.", "This goes back, but without any data.", "This tries to open a route that is named Saved."]);
+q("s44*", "`HomePage` opens `EditPage`, which later calls `Navigator.pop(context, 'Saved')`. How does `HomePage` get the text?",
+  ["By using `await` on its `Navigator.push()` call", "By reading `ModalRoute.of(context)` after the tap", "By calling `Navigator.pop()` a second time itself", "By giving `EditPage` the name of the result first"],
+  ["Right. `push` returns a future that completes with the value given to `pop`.", "That is for arguments sent to a page, not results that come back.", "This would close `HomePage` too.", "There is no such step."]);
+q("s49*", "After login the user goes to the home page, and Back must not lead to the login page. Which method?",
+  ["`Navigator.pushReplacement`", "`Navigator.push`", "`Navigator.pop`", "`Navigator.canPop`"],
+  ["Right. The login page is replaced, so it is no longer on the stack.", "The login page would stay under the home page.", "This closes the login page without opening the home page.", "This only tells you if there is a page to go back to."]);
+q("s46*", "The details page should open on top of the current page, which stays on the stack. What belongs in the three gaps?",
+  ["`onTap`, `push`, `MaterialPageRoute`", "`onTap`, `pop`, `MaterialPageRoute`", "`onTap`, `pushReplacement`, `MaterialApp`", "`builder`, `push`, `MaterialApp`"],
+  ["Right. `push` adds a page, and the route builds it.", "`pop` removes the current page.", "`pushReplacement` would remove the current page from the stack.", "The tap is handled by `onTap`, and a route is needed, not an app."],
+  "__1__: () {\n  Navigator.__2__(\n    context,\n    __3__(builder: (context) => const DetailsPage()),\n  );\n},");
+q("s93*", "A Flutter app loads its data fine in the browser. On a real Android phone, every request fails. What is the most likely cause?",
+  ["The Android app has no `INTERNET` permission", "The `http` package is not in `pubspec.yaml`", "The debug banner is still turned on", "The app was made with a `StatelessWidget`"],
+  ["Right. Android needs it in `AndroidManifest.xml`. A browser does not.", "Then it would not have worked in the browser either.", "The banner is only a label in the corner.", "The type of widget does not block network requests."]);
+q("t7*", "Where does the code made by `json_serializable` end up?",
+  ["In a new `.g.dart` file that the model links with `part`", "In the model file itself, replacing the code you wrote", "In `pubspec.yaml`, under the dev dependencies section", "In `main.dart`, just above the call to `runApp()`"],
+  ["Right. For `project.dart` you write `part 'project.g.dart';`.", "Your own file is never overwritten.", "Only the package names go there.", "The generator does not touch `main.dart`."]);
+q("t20*", "Which command creates the `.g.dart` files in Tutorial 10?",
+  ["`dart run build_runner build`", "`flutter build apk --release`", "`flutter pub add json_serializable`", "`dart format build_runner`"],
+  ["Right. It looks for annotated classes and writes the code for them.", "This makes an installable Android app.", "This only adds the package to the project.", "This only changes how code is laid out."]);
+q("t20*", "In the Tutorial 10 workflow, what does `needs: build` on the `build_apk` job do?",
+  ["It starts the job only after `build` has succeeded", "It installs a package that has the name `build`", "It runs both jobs at exactly the same moment", "It deletes the old APK before making a new one"],
+  ["Right. No APK is made when the checks fail.", "`needs` is about the order of jobs, not packages.", "Without `needs` they would run side by side.", "It does not delete anything."]);
+q("t20*", "When does this GitHub Actions workflow run?",
+  ["On a push to `main` and on every pull request", "On a push to any branch, but not on pull requests", "Only when someone starts it by hand on GitHub", "Once a day, at the time set in the repository"],
+  ["Right. `on` lists the events that start the workflow.", "`branches: [main]` limits pushes to `main`, and pull requests are listed too.", "That would need `workflow_dispatch`.", "That would need `schedule`."],
+  "on:\n  push:\n    branches: [main]\n  pull_request:");
+q("s101*", "Which words fill the gaps in this model class?",
+  ["`factory` and `dynamic`", "`final` and `String`", "`static` and `Object`", "`const` and `int`"],
+  ["Right. A factory constructor can return an object built from the map, and the values have different types.", "`final` cannot start a constructor, and not every value is a `String`.", "A named constructor cannot be `static`.", "The values are a text and a number, so `int` does not fit all."],
+  "class Band {\n  final String name;\n  final int founded;\n  Band({required this.name, required this.founded});\n\n  __1__ Band.fromJson(Map<String, __2__> json) =>\n      Band(name: json['name'], founded: json['founded']);\n}");
+q("s99*", "In the JSON, `members` is a list of names. Which field type fits in the model class?",
+  ["`List<String>`", "`Map<String, String>`", "`String`", "`List<int>`"],
+  ["Right. Square brackets are a list, and every item is a text.", "A map has keys and uses curly brackets.", "One `String` can hold only one name.", "The items are texts, not numbers."],
+  "{\n  \"name\": \"The Kernels\",\n  \"founded\": 2019,\n  \"members\": [\"Ayu\", \"Bima\", \"Citra\"]\n}");
+q("s104*", "Which statements about this code are true?\n1. The request is sent when the button is pressed.\n2. The title and price are sent as JSON.\n3. The code downloads a list of all books.",
+  ["1 and 2", "1 and 3", "2 and 3", "1, 2 and 3"],
+  ["Right. It sends one new book with POST. Nothing here asks for a list.", "Statement 3 is false. This is a POST that sends data.", "Statement 3 is false, and the request does start with the button.", "Statement 3 is false. This is a POST that sends data."],
+  "onPressed: () async {\n  final response = await http.post(\n    Uri.parse('$baseUrl/books/'),\n    headers: {'Content-Type': 'application/json'},\n    body: jsonEncode({'title': title, 'price': price}),\n  );\n}");

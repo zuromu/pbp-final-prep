@@ -266,3 +266,65 @@ q("s72", "Which class holds the `_counter` variable of a counter app?",
 q("s81", "Which one takes the longest, because native Kotlin or Swift code is compiled again?",
   ["Full restart", "Hot restart", "Hot reload", "`setState()`"],
   ["Right. You stop the app and start it again.", "It only reloads Dart code and resets the state.", "It is the fastest of the three.", "That is a rebuild inside the running app."]);
+
+// Same ideas as the December 2024 exam, with new examples
+q("s42*", "Everything below is in one file, `main.dart`. What happens when you run it?",
+  ["It prints `4321` and then `Rina`", "Error on the line `print(card._pin);`", "Error on the line `var card = Card();`", "It prints only `Rina`"],
+  ["Right. An underscore makes a name private to its library, and here everything is in the same file.", "That error only appears when `Card` lives in another file.", "Creating the object is fine. The class name has no underscore.", "Both lines run, so both values are printed."],
+  "class Card {\n  String _pin = '4321';\n  String owner = 'Rina';\n}\n\nvoid main() {\n  var card = Card();\n  print(card._pin);\n  print(card.owner);\n}");
+q("s42*", "`Account` is in `account.dart`, and `main.dart` imports it. Which lines in `main()` cause an error?",
+  ["Lines 1 and 4", "Lines 2 and 3", "Only line 1", "No line, the program runs"],
+  ["Right. `_balance` and `_reset()` are private to `account.dart`.", "`name` and `clear()` have no underscore, so other files can use them.", "Line 4 also uses a private name. Methods follow the same rule as variables.", "It would only run if both parts were in the same file."],
+  "// account.dart\nclass Account {\n  int _balance = 50;\n  String name = 'Savings';\n  void _reset() => print('reset');\n  void clear() => _reset();\n}\n\n// main.dart, inside main()\nvar a = Account();\nprint(a._balance);  // line 1\nprint(a.name);      // line 2\na.clear();          // line 3\na._reset();         // line 4");
+q("s42*", "A public method calls a private method of its own class. Can another file call the public one?",
+  ["Yes, the private call happens inside its own library", "No, the private method makes the public one private too", "Yes, but only after creating a subclass of the class", "No, unless both methods are marked as `static`"],
+  ["Right. Only the place where the private name is written counts.", "Privacy does not spread to the methods that use it.", "A subclass in another file cannot use the private name either.", "`static` has nothing to do with privacy."]);
+q("s42*", "What does this print?",
+  ["7", "20", "Nothing, because `x` is never used", "An error, because `x` is declared twice"],
+  ["Right. The inner `x` only exists inside the `if` block. After it, `x` is the outer one again.", "That is the inner `x`, which is gone after the block ends.", "The last line does use `x`.", "The second `x` is in its own block, so both may exist."],
+  "void main() {\n  var x = 7;\n  if (x > 5) {\n    var x = 20;\n  }\n  print(x);\n}");
+q("s42*", "Now there is no `var` inside the block. What does this print?",
+  ["20", "7", "7 and then 20", "An error, because `x` already has a value"],
+  ["Right. Without `var` you change the existing variable instead of making a new one.", "That would be the result with `var x = 20;` inside the block.", "There is only one `print`.", "A `var` variable can get a new value."],
+  "void main() {\n  var x = 7;\n  if (x > 5) {\n    x = 20;\n  }\n  print(x);\n}");
+q("s42*", "How do you call the static method `square` of this class?",
+  ["`MathTool.square(3)`", "`MathTool().square(3)`", "`const square(3)`", "`MathTool.new.square(3)`"],
+  ["Right. A static method belongs to the class, so you use the class name directly.", "That calls it on an object. Dart does not allow that for static methods.", "`const` is for compile-time values, not for calling methods.", "`.new` refers to the constructor, not to the class itself."],
+  "class MathTool {\n  static int square(int n) => n * n;\n}");
+q("s39*", "What does this print?",
+  ["Seats: 0", "Seats: null", "An error, because `seats` has no value", "Seats: 40"],
+  ["Right. `seats` is null, and `??` then uses the value on its right.", "`??` replaces the null before it is printed.", "A nullable variable starts as null, so this is allowed.", "40 is never assigned to anything that runs."],
+  "void main() {\n  int? seats;\n  // seats = 40;\n  print('Seats: ${seats ?? 0}');\n}");
+q("s35*", "What does this print?",
+  ["The year is 2026.", "2026", "The year is $value.", "The year is null."],
+  ["Right. `$value` inside the text is replaced by the argument.", "The function prints the whole sentence, not only the number.", "Dart fills in the value. It does not print the name.", "`year` gets the value 2026 before the call."],
+  "void show(int value) {\n  print('The year is $value.');\n}\n\nvoid main() {\n  var year = 2026;\n  show(year);\n}");
+q("s36*", "What is the difference between statically and dynamically typed languages?",
+  ["Static: types known at compile time. Dynamic: types assigned at runtime", "Static: types assigned at runtime. Dynamic: types known at compile time", "Static: variables can never change. Dynamic: variables can always change", "Static: only numbers and text. Dynamic: any kind of object is allowed"],
+  ["Right. Java and C++ are static. Python and JavaScript are dynamic.", "This is the wrong way around.", "It is about the type, not about changing the value.", "Both kinds support every sort of data."]);
+q("s36*", "Which group contains only statically typed languages, according to the slides?",
+  ["C, C++ and Java", "JavaScript, Python and Ruby", "Java, Python and Perl", "C, Ruby and JavaScript"],
+  ["Right. In these, the type of a variable is known at compile time.", "These are the slide examples of dynamically typed languages.", "Python and Perl are dynamically typed.", "Ruby and JavaScript are dynamically typed."]);
+q("s57*", "What is the role of the ViewModel in MVVM?",
+  ["It offers a version of the Model that the View can bind to", "It stores the raw data and talks to the database", "It draws the interface and shows it to the user", "It catches user input and then picks the next View"],
+  ["Right. The slides call it a \"Model of a View\", used for data binding.", "That is the job of the Model.", "That is the job of the View.", "That is closer to a controller in MVC."]);
+q("s57*", "The user clicks a button. Which part of MVP updates the model and then brings model and view back in sync?",
+  ["The presenter", "The view", "The controller", "The ViewModel"],
+  ["Right. The view only tells the presenter that something happened.", "The view passes the click on and does not update the model.", "MVC has a controller. MVP has a presenter instead.", "That belongs to MVVM."]);
+q("s72*", "In this code, what is the state?",
+  ["`_level`", "`Battery`", "`charge()`", "`StatefulWidget`"],
+  ["Right. State is the data that can change while the widget is on the screen.", "This is the widget. It is immutable.", "This method changes the state, but it is not the state.", "This is the class that `Battery` extends."],
+  "class Battery extends StatefulWidget {\n  const Battery({super.key});\n\n  @override\n  State<Battery> createState() => _BatteryState();\n}\n\nclass _BatteryState extends State<Battery> {\n  int _level = 10;\n\n  void charge() {\n    setState(() => _level += 10);\n  }\n\n  @override\n  Widget build(BuildContext context) => Text('$_level%');\n}");
+q("s65*", "Which widget tree matches this code?",
+  ["`Scaffold` has `AppBar` and `Row`. `Row` has two `Icon`s", "`AppBar` has `Scaffold` and `Row`. `Row` has two `Icon`s", "`Scaffold` has `AppBar`. `AppBar` has `Row` with two `Icon`s", "`AppBar` and `Row` sit side by side, with no shared parent"],
+  ["Right. `appBar` and `body` are both direct children of the `Scaffold`.", "The `Scaffold` is the outer widget, so it is the parent.", "`Row` is in `body`, which belongs to the `Scaffold`.", "Both are inside the `Scaffold`, so that is their parent."],
+  "Scaffold(\n  appBar: AppBar(title: Text('Menu')),\n  body: Row(\n    children: [\n      Icon(Icons.home),\n      Icon(Icons.person),\n    ],\n  ),\n)");
+q("s10*", "What do you gain from careful planning at the start of a mobile app project?",
+  ["Less risk of building something the users do not need", "No more need for testing after the development stage", "A guaranteed place in the Google and Apple stores", "An app that keeps working without any maintenance"],
+  ["Right. Planning makes sure the app fits what the users really want.", "Testing is its own stage and still happens.", "The stores have their own policies and reviews.", "Maintenance is the last stage of the cycle and always stays."]);
+q("s14*", "What is a development environment?",
+  ["The software, tools and settings used to write and test code", "The physical laptop or phone that a developer works on", "The store page where users download the finished app", "The server that runs the final version for all users"],
+  ["Right. Think of your IDE, the SDK, an emulator and their settings.", "Hardware alone is not enough. It is mostly about the tools.", "That is distribution, after the development is finished.", "That is the production environment."]);
+q("s54*", "Which line in `pubspec.yaml` keeps a package at exactly version 3.1.0, even when a newer one comes out?",
+  ["`my_package: 3.1.0`", "`my_package: ^3.1.0`", "`my_package: any`", "`my_package: \">=3.1.0\"`"],
+  ["Right. Without a sign in front, only this exact version is allowed.", "The `^` also accepts newer versions, up to but not including 4.0.0.", "`any` accepts every version.", "This accepts 3.1.0 and everything newer."]);
