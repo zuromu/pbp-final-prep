@@ -462,7 +462,7 @@ const exam = {
     sideTopics();
     stage.innerHTML = `<div class="no-stack"></div><article class="card screen enter">
       <h1 tabindex="-1">100 questions, 150 minutes</h1>
-      <p>Same size and time as the real final. You see the results at the end. A new exam has new questions, up to three times. You can skip, mark and go back. If you close the page, your answers are kept and the clock keeps running.</p>
+      <p>Same size and time as the real final. You see the results at the end, or press Check to see one right away. A new exam has new questions, up to three times. You can skip, mark and go back. If you close the page, your answers are kept and the clock keeps running.</p>
       <p>It takes ${Object.entries(EXAM_SPLIT).map(([n, count]) => `${count} from topic ${n}`).join(", ")}. The real split is not known. Slides are allowed in the real exam, so keep them open.</p>
     </article>
     <div class="bar"><span class="message"></span><button type="button" class="button" data-do="exam-start">Start the exam</button></div>`;
@@ -475,6 +475,7 @@ const exam = {
       orders: ids.map(() => shuffle([0, 1, 2, 3])),
       picks: ids.map(() => null),
       marks: ids.map(() => false),
+      checked: ids.map(() => false),
       at: 0,
       endsAt: Date.now() + EXAM_MINUTES * 60000,
     };
@@ -502,17 +503,35 @@ const exam = {
   show() {
     const { ids, orders, picks, marks, at } = save.exam;
     const item = byId[ids[at]];
-    const options = orders[at].map((option, i) => optionHtml(item, option, i, picks[at] === option ? "is-chosen" : "")).join("");
-    stage.innerHTML = `<div class="no-stack"></div>${cardHtml(item, options, `${at + 1} of ${ids.length}`)}
+    const checked = save.exam.checked?.[at];
+    const right = picks[at] === 0;
+    // Once checked, the answer is locked and shown like in practice.
+    const look = (option) => (!checked ? (picks[at] === option ? "is-chosen" : "") : option === 0 ? "is-right" : option === picks[at] ? "is-wrong" : "is-quiet");
+    const reason = (option) => (checked && look(option) !== "is-quiet" ? item.reasons[option] : "");
+    const options = orders[at].map((option, i) => optionHtml(item, option, i, look(option), reason(option))).join("");
+    stage.innerHTML = `<div class="no-stack"></div>${cardHtml(item, options, checked ? where(item) : `${at + 1} of ${ids.length}`)}
       <div class="bar">
         <button type="button" class="quiet" data-do="mark" aria-pressed="${marks[at]}">${marks[at] ? "Marked" : "Mark"}</button>
-        <span class="message"></span>
+        <span class="message ${checked ? (right ? "good" : "bad") : ""}">${checked ? (right ? "Right" : "Wrong") : ""}</span>
         <button type="button" class="quiet" data-do="exam-go" data-to="${at - 1}" ${at === 0 ? "hidden" : ""}>Back</button>
+        <button type="button" class="quiet" data-do="exam-check" ${picks[at] === null || checked ? "hidden" : ""}>Check</button>
         ${at < ids.length - 1
           ? `<button type="button" class="button" data-do="exam-go" data-to="${at + 1}">Next</button>`
           : '<button type="button" class="button" data-do="exam-finish">Hand in</button>'}
       </div>`;
+    if (checked) stage.querySelectorAll(".option").forEach((button) => button.setAttribute("aria-disabled", "true"));
     this.showNumbers();
+  },
+
+  check() {
+    const { ids, picks, at } = save.exam;
+    save.exam.checked ??= ids.map(() => false);
+    save.exam.checked[at] = true;
+    store();
+    play(picks[at] === 0 ? "right" : "wrong", 1);
+    this.show();
+    announce(picks[at] === 0 ? "Right" : `Wrong. The answer is ${byId[ids[at]].options[0]}`);
+    stage.querySelector("[data-do=exam-go]:not([hidden]):last-child, [data-do=exam-finish]")?.focus({ preventScroll: true });
   },
 
   showNumbers() {
@@ -527,8 +546,10 @@ const exam = {
 
   answer(option) {
     const { picks, at } = save.exam;
+    if (save.exam.checked?.[at]) return;
     picks[at] = option;
     store();
+    stage.querySelector("[data-do=exam-check]").hidden = false;
     stage.querySelectorAll(".option").forEach((button) => button.classList.toggle("is-chosen", Number(button.dataset.option) === option));
     this.showNumbers();
   },
@@ -641,6 +662,7 @@ const actions = {
   "exam-start": () => exam.start(),
   "exam-go": ({ to }) => exam.go(Number(to)),
   "exam-finish": () => exam.askToFinish(),
+  "exam-check": () => exam.check(),
   "exam-new": () => {
     save.exam = null;
     store();
